@@ -1,50 +1,53 @@
-# Dataset Links Preparer for Label Studio Annotation
+# Подготовка ссылок на датасет для аннотации в Label Studio
 
-A lightweight utility to distribute image annotation tasks among team members for efficient collaboration in [Label Studio](https://labelstud.io/).
+Легковесная утилита, которая 
+- **Формирует список задач по аннотации изображений** в [Label Studio](https://labelstud.io/).
+- Распределяет данные задачи между членами команды для эффективной совместной работы.
 
-## 🎯 Purpose
+## 🎯 Назначение
 
-This script:
-1. Iterates through all images in your local `./dataset` directory
-2. Generates public URLs by mapping local paths to your static file server (`https://barstatic.oops.wtf`)
-3. Evenly distributes the generated URLs across predefined annotators (using their tags)
-4. Outputs individual task lists (`<tag>.txt`) ready for import into Label Studio
+Этот скрипт:
+1. Проходит по всем изображениям в локальной директории `./dataset`
+2. Генерирует публичные URL, сопоставляя локальные пути со статическим файловым сервером (`https://barstatic.oops.wtf`)
+3. Равномерно распределяет сгенерированные URL между предопределёнными аннотаторами (используя их теги)
+4. Создаёт индивидуальные списки задач (`<тег>.txt`), готовые к импорту в Label Studio
 
-## 🚀 Quick Start
+## 🚀 Быстрый старт
 
-### Prerequisites
-- [uv](https://github.com/astral-sh/uv) package manager installed
+### Требования
+- Установленный менеджер пакетов [uv](https://github.com/astral-sh/uv)
 - Python 3.10+
 
-### Installation & Run
+### Установка и запуск
 ```bash
-# Navigate to project folder
+# Клонируйте репозиторий и перейдите в папку проекта
+git clone https://github.com/Kakoy-Nikakoy-Corp/dataset-links-preparer.git
 cd dataset-links-preparer
 
-# Install dependencies (if any)
+# Установите зависимости
 uv sync
 
-# Run the splitter
+# Запустите скрипт распределения
 uv run main.py
 ```
 
-## ⚙️ Configuration
+## ⚙️ Настройка
 
-Edit the top section of `main.py` to customize:
+Отредактируйте верхнюю часть `main.py` для кастомизации:
 
 ```python
-TAGS = ['svyat', 'kolya', 'max', 'gleb', 'lera', 'diana', 'timur']  # Annotator names
-URL = 'https://barstatic.oops.wtf'           # Static file server base URL
-DATASET_DIR = Path('./dataset')              # Local images directory
-TAGS_DIR = Path('./tags')                    # Output directory for task lists
+TAGS = ['svyat', 'kolya', 'max', 'gleb', 'lera', 'diana', 'timur']  # Имена аннотаторов
+URL = 'https://barstatic.oops.wtf'           # Базовый URL статического файлового сервера
+DATASET_DIR = Path('./dataset')              # Локальная директория с изображениями
+TAGS_DIR = Path('./tags')                    # Выходная директория для списков задач
 ```
 
-> 💡 The script automatically creates `TAGS_DIR` if it doesn't exist.  
-> ⚠️ Ensure `DATASET_DIR` exists and contains your image files before running.
+> 💡 Скрипт автоматически создаёт `TAGS_DIR`, если она не существует.  
+> ⚠️ Убедитесь, что `DATASET_DIR` существует и содержит файлы изображений перед запуском.
 
-## 📁 Output Structure
+## 📁 Структура выходных данных
 
-After execution, `./tags/` will contain:
+После выполнения в `./tags/` появятся файлы:
 ```
 tags/
 ├── svyat.txt
@@ -56,28 +59,28 @@ tags/
 └── timur.txt
 ```
 
-Each file contains newline-separated URLs, e.g.:
+Каждый файл содержит URL, разделённые переносами строк, например:
 ```
 https://barstatic.oops.wtf/image_001.jpg
 https://barstatic.oops.wtf/subfolder/image_042.png
 ...
 ```
 
-## 🔄 Label Studio Integration
+## 🔄 Интеграция с Label Studio
 
-1. Create a new project in Label Studio
-2. Go to **Data Import** → **Upload files**
-3. Upload the contents of each `.txt` file (e.g., `svyat.txt`)
-4. Configure your labeling interface
-5. In order to select tasks assigned to the corresponding team member, go to **Filters** → **Add filter** → 
-`Where 'Upload filename' contains '<your tag>'`
+1. Создайте новый проект в Label Studio
+2. Перейдите в **Data Import** → **Upload files**
+3. Загрузите содержимое каждого `.txt`-файла (например, `svyat.txt`)
+4. Настройте интерфейс разметки
+5. Чтобы отфильтровать задачи, назначенные конкретному участнику команды, перейдите в **Filters** → **Add filter** → 
+`Where 'Upload filename' contains '<ваш тег>'`
 
-## 🧩 Project Structure
+## 🧩 Структура проекта
 
 ```
 dataset-links-preparer/
-├── main.py          # This script
-├── pyproject.toml   # uv project configuration
-├── dataset/         # [INPUT] Raw images (recursive scan)
-└── tags/            # [OUTPUT] Generated task lists per annotator
+├── main.py          # Этот скрипт
+├── pyproject.toml   # Конфигурация проекта uv
+├── dataset/         # [ВХОД] Исходные изображения (рекурсивный обход)
+└── tags/            # [ВЫХОД] Сгенерированные списки задач для каждого аннотатора
 ```
