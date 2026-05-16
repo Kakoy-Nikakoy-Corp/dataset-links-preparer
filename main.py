@@ -1,7 +1,7 @@
 from pathlib import Path
 
 TAGS = ['svyat', 'kolya', 'max', 'gleb', 'lera', 'diana', 'timur']
-URL = 'https://barstatic.oops.wtf'
+URL = 'https://dataset.irbis.wild1.net'
 DATASET_DIR = Path('./dataset')
 TAGS_DIR = Path('./tags')
 

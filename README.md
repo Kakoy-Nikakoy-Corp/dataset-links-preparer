@@ -8,7 +8,7 @@
 
 Этот скрипт:
 1. Проходит по всем изображениям в локальной директории `./dataset`
-2. Генерирует публичные URL, сопоставляя локальные пути со статическим файловым сервером (`https://barstatic.oops.wtf`)
+2. Генерирует публичные URL, сопоставляя локальные пути со статическим файловым сервером (`https://dataset.irbis.wild1.net`)
 3. Равномерно распределяет сгенерированные URL между предопределёнными аннотаторами (используя их теги)
 4. Создаёт индивидуальные списки задач (`<тег>.txt`), готовые к импорту в Label Studio
 
@@ -37,7 +37,7 @@ uv run main.py
 
 ```python
 TAGS = ['svyat', 'kolya', 'max', 'gleb', 'lera', 'diana', 'timur']  # Имена аннотаторов
-URL = 'https://barstatic.oops.wtf'           # Базовый URL статического файлового сервера
+URL = 'https://dataset.irbis.wild1.net'           # Базовый URL статического файлового сервера
 DATASET_DIR = Path('./dataset')              # Локальная директория с изображениями
 TAGS_DIR = Path('./tags')                    # Выходная директория для списков задач
 ```
@@ -61,8 +61,8 @@ tags/
 
 Каждый файл содержит URL, разделённые переносами строк, например:
 ```
-https://barstatic.oops.wtf/image_001.jpg
-https://barstatic.oops.wtf/subfolder/image_042.png
+https://dataset.irbis.wild1.net/image_001.jpg
+https://dataset.irbis.wild1.net/subfolder/image_042.png
 ...
 ```
 
